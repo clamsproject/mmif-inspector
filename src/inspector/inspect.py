@@ -187,7 +187,7 @@ class Summary:
 def create_www(infile: str, outdir: str):
     inpath = Path(infile)
     outpath = create_directory(outdir)
-    summary = Summary(inpath, json.loads(inpath.open().read()))
+    summary = Summary(inpath, json.loads(inpath.read_text(encoding="utf-8")))
     render_template(INDEX_PAGE, summary, outpath)
     render_template(VIEWS_PAGE, summary, outpath)
     render_template(TIMEFRAMES_PAGE, summary, outpath)
