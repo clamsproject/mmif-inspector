@@ -1,0 +1,47 @@
+{
+  "mmif_version": "http://mmif.clams.ai/1.0.5",
+  "document": {"size": 2048, "duration_ms": 12000, "duration_ts": "0:00:12", "fps": 25},
+  "documents": [
+    {"id": "d1", "type": "VideoDocument", "location": "file:///demo/station.mp4"},
+    {"id": "d2", "type": "TextDocument", "location": "file:///demo/transcript.txt"}
+  ],
+  "views": [
+    {
+      "id": "v_0",
+      "app": "https://example.org/scene",
+      "timestamp": "2025-01-01T12:00:00",
+      "annotation_count": 1,
+      "annotation_types": {"TimeFrame": 1},
+      "parameters": {"threshold": 0.8}
+    },
+    {
+      "id": "v_1",
+      "app": "https://example.org/speech",
+      "timestamp": "2025-01-01T12:00:12",
+      "annotation_count": 3,
+      "annotation_types": {"Sentence": 1, "Caption": 1, "NamedEntity": 1}
+    }
+  ],
+  "timeframes": {
+    "https://example.org/scene": [
+      {"identifier": "v_0:tf1", "label": "platform", "start-time": 2000,
+       "end-time": 8000, "representatives": [3000, 7000], "score": 0.94}
+    ]
+  },
+  "timeframe_stats": {
+    "https://example.org/scene": {
+      "platform": {"duration": 6000, "count": 1, "average": 6000, "first": 2000, "longest": 6000}
+    }
+  },
+  "captions": [
+    {"identifier": "v_1:c1", "time-point": 3000, "text": "Platform 2\nNext departure"}
+  ],
+  "transcript": [
+    {"id": "v_1:s1", "start-time": 3000, "end-time": 6000, "text": "Next stop, London."}
+  ],
+  "entities": [
+    {"text": "London", "instances": [
+      {"id": "v_1:ne1", "document": "d2", "time-point": 3000, "text-offsets": [11, 17], "group": "location", "cat": "GPE"}
+    ]}
+  ]
+}

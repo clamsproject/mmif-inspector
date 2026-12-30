@@ -1,0 +1,19 @@
+{
+  "mmif_version": "http://mmif.clams.ai/1.0.5",
+  "documents": [
+    {"id": "d1", "type": "VideoDocument", "location": "file:///demo/silent.mp4"}
+  ],
+  "views": [
+    {
+      "id": "v_0",
+      "app": "https://example.org/transcriber",
+      "timestamp": "2025-01-01T12:00:00",
+      "annotation_count": 0,
+      "warnings": ["No speech detected"]
+    }
+  ],
+  "timeframes": {},
+  "captions": [],
+  "transcript": [],
+  "entities": []
+}

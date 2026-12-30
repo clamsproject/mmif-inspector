@@ -10,6 +10,24 @@ $ pip install jinja2==3.1.*
 
 An installable package is available on [PyPI](https://pypi.org/project/mmif-inspector/).
 
+## Try the sample summaries
+
+Both inputs use synthetic data and require no media files. From the repository
+root with the package installed, render each one into a separate, new directory.
+The inspector removes existing HTML files in the output directory.
+
+```bash
+inspect -i docs/examples/views-only.json -o demo-views
+inspect -i docs/examples/station.json -o demo-station
+```
+
+- [Views only](docs/examples/views-only.json) shows how a view with a warning
+  appears when the summary has no transcript, captions or timeframes.
+- [Station](docs/examples/station.json) covers a twelve-second clip. Open
+  `demo-station/index.html` to see both documents and the platform segment
+  covering half the clip. Follow the links to compare the timeframes, captions,
+  transcript and the place name extracted from the transcript.
+
 ## Usage
 
 The inspector is implemented as a Python package and comes with the `inspect` command utility. If you have installed the package you can use:
